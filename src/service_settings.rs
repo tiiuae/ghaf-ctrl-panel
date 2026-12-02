@@ -4,6 +4,7 @@ use gtk::subclass::prelude::*;
 use gtk::{gio, glib};
 
 use crate::service_gobject::ServiceGObject;
+use crate::service_model::{NANO_DIV, KIB, MIB};
 use crate::window::ControlPanelGuiWindow;
 
 mod imp {
@@ -50,6 +51,8 @@ mod imp {
         #[template_child]
         pub cpu_plot: TemplateChild<Plot>,
         #[template_child]
+        pub network_plot: TemplateChild<Plot>,
+        #[template_child]
         pub name_slot_1: TemplateChild<Label>,
         #[template_child]
         pub name_slot_2: TemplateChild<Label>,
@@ -87,6 +90,10 @@ mod imp {
         pub mem_used_serie: TemplateChild<Serie>,
         #[template_child]
         pub mem_needed_serie: TemplateChild<Serie>,
+        #[template_child]
+        pub network_received_serie: TemplateChild<Serie>,
+        #[template_child]
+        pub network_transmitted_serie: TemplateChild<Serie>,
 
         // Vector holding the bindings to properties of `Object`
         pub bindings: RefCell<Vec<Binding>>,
@@ -218,7 +225,20 @@ impl ServiceSettings {
         self.imp().memory_plot.set_view(None, None, Some(0.0), None);
         self.imp()
             .memory_plot
-            .set_label_format(|f| format!("{mb:.0} MB", mb = f / 1_048_576.));
+            .set_label_format(|f| format!("{mb:.0} MB", mb = f / MIB as f32));
+
+        self.imp()
+            .network_plot
+            .set_view(None, None, Some(0.0), None);
+        self.imp()
+            .network_plot
+            .set_label_format(|bytes_per_second| {
+                if bytes_per_second >= MIB as f32 {
+                    format!("{:.1} MiB/s", bytes_per_second / MIB as f32)
+                } else {
+                    format!("{:.0} KiB/s", bytes_per_second / KIB as f32)
+                }
+            });
     }
 
     #[allow(clippy::too_many_lines)]
@@ -300,6 +320,20 @@ impl ServiceSettings {
                                         .imp()
                                         .mem_needed_serie
                                         .push(i, (memory.total - memory.available) as f32);
+                                }
+                                if let Some(network) = stats.network
+                                    && network.interval_nanoseconds > 0
+                                {
+                                    let seconds =
+                                        network.interval_nanoseconds as f32 / NANO_DIV as f32;
+                                    settings
+                                        .imp()
+                                        .network_received_serie
+                                        .push(i, network.received_bytes as f32 / seconds);
+                                    settings
+                                        .imp()
+                                        .network_transmitted_serie
+                                        .push(i, network.transmitted_bytes as f32 / seconds);
                                 }
                                 i += 1.;
                             }
@@ -406,6 +440,8 @@ impl ServiceSettings {
         self.imp().cpu_user_serie.get().clear();
         self.imp().mem_used_serie.get().clear();
         self.imp().mem_needed_serie.get().clear();
+        self.imp().network_received_serie.get().clear();
+        self.imp().network_transmitted_serie.get().clear();
 
         self.imp().stats_cancel.borrow_mut().take();
     }

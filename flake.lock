@@ -222,16 +222,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795449767,
-        "narHash": "sha256-H5FK2J5FQM+6Y+hBxxEXsivV0c6okK+O224/1nEOMTc=",
+        "lastModified": 1796208022,
+        "narHash": "sha256-CXGdrVJCmnlosmtO+h9wRwZX+V/5uiAuC7M8EJhSDbw=",
         "ref": "refs/heads/main",
-        "rev": "fda3ebde14b16311cfb36d79fd649387cf341585",
-        "revCount": 1215,
+        "rev": "f24cfe71a37ee0e175d34c298f77ac7a4e8812bc",
+        "revCount": 1220,
         "type": "git",
         "url": "https://github.com/tiiuae/ghaf-givc"
       },
       "original": {
-        "rev": "fda3ebde14b16311cfb36d79fd649387cf341585",
+        "rev": "f24cfe71a37ee0e175d34c298f77ac7a4e8812bc",
         "type": "git",
         "url": "https://github.com/tiiuae/ghaf-givc"
       }

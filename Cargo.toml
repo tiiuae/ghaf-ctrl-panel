@@ -28,8 +28,8 @@ tokio = { version = "1.54", features = ["rt", "time", "macros"] }
 toml = "1"
 zbus = "6.2"
 
-givc-client = { git = "https://github.com/tiiuae/ghaf-givc", rev = "fda3ebde14b16311cfb36d79fd649387cf341585" }
-givc-common = { git = "https://github.com/tiiuae/ghaf-givc", rev = "fda3ebde14b16311cfb36d79fd649387cf341585", features = [
+givc-client = { git = "https://github.com/tiiuae/ghaf-givc", rev = "f24cfe71a37ee0e175d34c298f77ac7a4e8812bc" }
+givc-common = { git = "https://github.com/tiiuae/ghaf-givc", rev = "f24cfe71a37ee0e175d34c298f77ac7a4e8812bc", features = [
   "glib",
 ] }
 

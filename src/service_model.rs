@@ -12,6 +12,10 @@ pub use crate::update_state::{UpdateActivity, UpdateState};
 
 #[cfg(not(feature = "mock"))]
 const UPDATE_SHARED_DIR: &str = "/persist/sysupdate";
+pub const NANO_DIV: u64 = 1_000_000_000;
+pub const KIB: u64 = 1_024;
+pub const MIB: u64 = KIB * KIB;
+
 
 #[derive(Debug, Clone)]
 pub struct HostSysinfoStatus {
@@ -68,6 +72,8 @@ mod imp {
         update_state: UpdateState,
         #[cfg(feature = "mock")]
         mock_check_attempts: Cell<u32>,
+        #[cfg(feature = "mock")]
+        pub(super) mock_stats_sample: Cell<u32>,
         #[cfg(not(feature = "mock"))]
         selected_update_reference: RefCell<Option<String>>,
         #[cfg(not(feature = "mock"))]
@@ -1463,13 +1469,14 @@ impl ServiceModel {
     }
 
     #[cfg(feature = "mock")]
-    #[allow(clippy::unused_self)]
     pub fn get_stats(
         &self,
         _vm: String,
     ) -> impl std::future::Future<Output = Result<StatsResponse, anyhow::Error>> {
-        use givc_common::pb::stats::{MemoryStats, ProcessStats};
-        async {
+        use givc_common::pb::stats::{MemoryStats, NetworkStats, ProcessStats};
+        let sample = self.imp().mock_stats_sample.get();
+        self.imp().mock_stats_sample.set(sample.wrapping_add(1));
+        async move {
             Ok(StatsResponse {
                 memory: Some(MemoryStats {
                     total: 200_000_000,
@@ -1482,6 +1489,14 @@ impl ServiceModel {
                     sys_cycles: 50_000,
                     total_cycles: 200_000,
                     ..Default::default()
+                }),
+                network: Some(NetworkStats {
+                    // Generate  mock sawtooth wave network loads with sawtooth form, receive going
+                    // from 4 kbit/s to  92 kbit/s and transmit from 2 kbit/s to 46 kbit/s with
+                    // opposite phases.
+                    received_bytes: u64::from(sample % 12) * 8 * KIB + 4 * KIB,
+                    transmitted_bytes: u64::from(sample.wrapping_add(6) % 12) * 4 * KIB + 2 * KIB,
+                    interval_nanoseconds: NANO_DIV,
                 }),
                 ..Default::default()
             })

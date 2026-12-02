@@ -14,7 +14,7 @@
     };
 
     givc = {
-      url = "git+https://github.com/tiiuae/ghaf-givc?rev=fda3ebde14b16311cfb36d79fd649387cf341585";
+      url = "git+https://github.com/tiiuae/ghaf-givc?rev=f24cfe71a37ee0e175d34c298f77ac7a4e8812bc";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.crane.follows = "crane";
       inputs.treefmt-nix.follows = "treefmt-nix";

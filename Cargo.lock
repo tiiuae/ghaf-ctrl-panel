@@ -881,7 +881,7 @@ dependencies = [
 [[package]]
 name = "givc-client"
 version = "0.0.1"
-source = "git+https://github.com/tiiuae/ghaf-givc?rev=fda3ebde14b16311cfb36d79fd649387cf341585#fda3ebde14b16311cfb36d79fd649387cf341585"
+source = "git+https://github.com/tiiuae/ghaf-givc?rev=f24cfe71a37ee0e175d34c298f77ac7a4e8812bc#f24cfe71a37ee0e175d34c298f77ac7a4e8812bc"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -900,7 +900,7 @@ dependencies = [
 [[package]]
 name = "givc-common"
 version = "0.0.1"
-source = "git+https://github.com/tiiuae/ghaf-givc?rev=fda3ebde14b16311cfb36d79fd649387cf341585#fda3ebde14b16311cfb36d79fd649387cf341585"
+source = "git+https://github.com/tiiuae/ghaf-givc?rev=f24cfe71a37ee0e175d34c298f77ac7a4e8812bc#f24cfe71a37ee0e175d34c298f77ac7a4e8812bc"
 dependencies = [
  "anyhow",
  "glib",
