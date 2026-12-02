@@ -14,7 +14,7 @@ mod imp {
     use std::cell::RefCell;
 
     use givc_common::query::{TrustLevel, VMStatus};
-    use givc_common::types::VmType;
+    use givc_common::types::{ServiceType, VmType};
 
     pub struct ServiceData {
         pub name: String,         //unique service name, used as id
@@ -23,6 +23,7 @@ mod imp {
         pub is_app: bool,
         pub vm_name: String, //for apps running in VMs
         pub vm_type: VmType,
+        pub service_type: ServiceType,
         pub details: String,
         pub status: VMStatus,
         pub trust_level: TrustLevel,
@@ -38,6 +39,7 @@ mod imp {
                 is_app: false,
                 vm_name: String::new(),
                 vm_type: VmType::Host,
+                service_type: ServiceType::Svc,
                 details: String::new(),
                 status: VMStatus::default(),
                 trust_level: TrustLevel::default(),
@@ -55,6 +57,7 @@ mod imp {
         #[property(name = "is-app", get, set, type = bool, member = is_app)]
         #[property(name = "vm-name", get, set, type = String, member = vm_name)]
         #[property(name = "vm-type", get, set, type = VmType, member = vm_type, builder(VmType::Host))]
+        #[property(name = "service-type", get, set, type = ServiceType, member = service_type, builder(ServiceType::Svc))]
         #[property(name = "details", get, set, type = String, member = details)]
         #[property(name = "status", get, set, type = VMStatus, member = status, builder(VMStatus::default()))]
         #[property(name = "trust-level", get, set, type = TrustLevel, member = trust_level, builder(TrustLevel::default()))]
@@ -124,6 +127,7 @@ impl ServiceGObject {
             .property("is-app", is_app)
             .property("vm-name", vm_name.unwrap_or_default())
             .property("vm-type", vm_type)
+            .property("service-type", service_type)
             .property("details", details)
             //for demo
             .property("status", status)

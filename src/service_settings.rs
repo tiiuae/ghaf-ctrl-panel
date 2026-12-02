@@ -1,4 +1,4 @@
-use givc_common::types::VmType;
+use givc_common::types::{ServiceType, VmType};
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gio, glib};
@@ -314,10 +314,13 @@ impl ServiceSettings {
                 .set_popover(Some(&self.imp().popover_menu_2.get()));
         }
 
-        self.imp().action_menu_button.set_sensitive(!matches!(
-            object.vm_type(),
-            VmType::AdmVM | VmType::SysVM | VmType::Host
-        ));
+        self.imp().action_menu_button.set_sensitive(
+            object.service_type() != ServiceType::Mgr
+                && !matches!(
+                    object.vm_type(),
+                    VmType::AdmVM | VmType::SysVM | VmType::Host
+                ),
+        );
         *self.imp().service.borrow_mut() = Some(object.clone());
 
         if is_vm_or_app {
